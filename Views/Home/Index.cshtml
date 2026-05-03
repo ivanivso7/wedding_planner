@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Početna";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Wedding Planner</h1>
+   <p class="lead">Odaberi što želiš upravljati:</p>
+</div>
+
+<div class="d-flex gap-3 justify-content-center mt-5">
+    <a asp-controller="Partners" asp-action="Index"
+       class="btn btn-primary btn-lg px-5">
+        🤝 Partneri
+    </a>
+    <a asp-controller="PartnerCategories" asp-action="Index"
+       class="btn btn-success btn-lg px-5">
+        📂 Kategorije partnera
+    </a>
+</div>
