@@ -75,6 +75,29 @@ namespace Vjezbe2.Migrations
                     b.ToTable("PartnerCategories");
                 });
 
+            modelBuilder.Entity("Vjezbe2.Models.Restaurant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Restaurants");
+                });
+
             modelBuilder.Entity("Vjezbe2.Models.Partner", b =>
                 {
                     b.HasOne("Vjezbe2.Models.PartnerCategory", "Category")

@@ -35,6 +35,15 @@ public static class DataSeeder
         context.Partners.AddRange(partnerFaker.Generate(20));
         await context.SaveChangesAsync();
         Console.WriteLine("Seed završen!");
+
+        var restaurantFaker = new Faker<Restaurant>("hr")
+            .RuleFor(p => p.Name, f => f.Company.CompanyName())
+            .RuleFor(p => p.Address, f => f.Address.FullAddress())
+            .RuleFor(p => p.Phone, f => f.Phone.PhoneNumber());
+
+        context.Restaurants.AddRange(restaurantFaker.Generate(30));
+        await context.SaveChangesAsync();
+        Console.WriteLine("Seed završen!");
     }
 }
 

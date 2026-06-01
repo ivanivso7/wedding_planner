@@ -12,4 +12,6 @@ public class AppDbContext : DbContext
     public DbSet<PartnerCategory> PartnerCategories => Set<PartnerCategory>();
 
     public DbSet<Partner> Partners => Set<Partner>();
+
+    public DbSet<Restaurant> Restaurants => Set<Restaurant>();
 }
