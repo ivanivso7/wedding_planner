@@ -1,37 +1,39 @@
 using Microsoft.EntityFrameworkCore;
 using Vjezbe2.Data;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
-// Dodaj Web API kontrolere
-builder.Services.AddControllers()
-    .AddJsonOptions(options =>
-    {
-        // Ignoriraj kružne reference pri serijalizaciji u JSON
-        options.JsonSerializerOptions.ReferenceHandler =
-            System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
-    });
-// OpenAPI/Swagger — dokumentacija API-ja
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddControllersWithViews();
 
-// Konekcija na bazu — isti connection string kao u glavnom projektu
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
 var app = builder.Build();
 
-// Swagger UI — dostupan na /swagger
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+else
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
 app.UseAuthorization();
-app.MapControllers(); // Registriraj sve API Controllere
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
