@@ -1,39 +1,32 @@
 ﻿@model Vjezbe2.Models.Restaurant
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Obriši restoran";
 }
 
-<h1>Delete</h1>
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Restorani</p>
+        <h1>Obriši restoran</h1>
+        <p class="page-lead">Trajno uklanjanje zapisa iz baze.</p>
+    </div>
+</div>
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Restaurant</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Address)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Address)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Phone)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Phone)
-        </dd>
+<div class="details-panel">
+    <div class="callout-danger">Brisanje je trajno. Provjeri da li je zapis još potreban.</div>
+
+    <dl class="details-grid">
+        <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd>@Html.DisplayFor(model => model.Name)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Address)</dt>
+        <dd>@Html.DisplayFor(model => model.Address)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Phone)</dt>
+        <dd>@Html.DisplayFor(model => model.Phone)</dd>
     </dl>
-    
-    <form asp-action="Delete">
+
+    <form asp-action="Delete" class="button-row">
         <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index" class="btn btn-info">Back to List</a>
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="link-quiet">Back to list</a>
     </form>
 </div>

@@ -1,54 +1,35 @@
 ﻿@model Vjezbe2.Models.Partner
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalji partnera";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>Partner</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Address)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Address)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Phone)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Phone)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CommissionPct)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CommissionPct)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Category)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Category.Name)
-        </dd>
-    </dl>
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Partneri</p>
+        <h1>Detalji partnera</h1>
+        <p class="page-lead">Sažetak osnovnih informacija za ovaj zapis.</p>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="details-panel">
+    <dl class="details-grid">
+        <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd>@Html.DisplayFor(model => model.Name)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Address)</dt>
+        <dd>@Html.DisplayFor(model => model.Address)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Phone)</dt>
+        <dd>@Html.DisplayFor(model => model.Phone)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Email)</dt>
+        <dd>@Html.DisplayFor(model => model.Email)</dd>
+        <dt>@Html.DisplayNameFor(model => model.CommissionPct)</dt>
+        <dd>@Html.DisplayFor(model => model.CommissionPct)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Category)</dt>
+        <dd>@(Model.Category?.Name ?? "—")</dd>
+    </dl>
+
+    <div class="button-row">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-dark">Edit</a>
+        <a asp-action="Index" class="link-quiet">Back to list</a>
+    </div>
 </div>

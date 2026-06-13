@@ -1,36 +1,29 @@
 ﻿@model Vjezbe2.Models.Restaurant
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalji restorana";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>Restaurant</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Address)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Address)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Phone)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Phone)
-        </dd>
-    </dl>
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Restorani</p>
+        <h1>Detalji restorana</h1>
+        <p class="page-lead">Sažetak podataka za ovaj restoran.</p>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="details-panel">
+    <dl class="details-grid">
+        <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd>@Html.DisplayFor(model => model.Name)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Address)</dt>
+        <dd>@Html.DisplayFor(model => model.Address)</dd>
+        <dt>@Html.DisplayNameFor(model => model.Phone)</dt>
+        <dd>@Html.DisplayFor(model => model.Phone)</dd>
+    </dl>
+
+    <div class="button-row">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-dark">Edit</a>
+        <a asp-action="Index" class="link-quiet">Back to list</a>
+    </div>
 </div>

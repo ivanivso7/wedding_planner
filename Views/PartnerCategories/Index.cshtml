@@ -1,61 +1,43 @@
 ﻿@model IEnumerable<Vjezbe2.Models.PartnerCategory>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Kategorije partnera";
 }
 
-<h1>Partner Categories
-    <i class="fa-solid fa-layer-group"></i>
-</h1>
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Wedding Planner</p>
+        <h1>Kategorije partnera</h1>
+        <p class="page-lead">Kategorizacija partnera po tipovima usluga i uloga.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Create" class="btn btn-dark">Create new</a>
+    </div>
+</div>
 
-<p>
-    <a asp-action="Create">Create New
-        <i class="fa-solid fa-plus"></i>
-    </a>
-</p>
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Description)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
+<div class="table-panel">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th>@Html.DisplayNameFor(model => model.Description)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
 @foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit
-                        <i class="fa-solid fa-pen-to-square"></i>
-                </a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details
-                        <i class="fa-solid fa-circle-info"></i>
-                </a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete
-                        <i class="fa-solid fa-circle-minus" style="color: rgb(227, 13, 13);"></i>
-                </a>
-            </td>
-        </tr>
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                <td>
+                    <div class="action-links">
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    </div>
+                </td>
+            </tr>
 }
-    </tbody>
-</table>
-
-<nav aria-label="Page navigation example">
-    <ul class="pagination">
-        <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-        <li class="page-item"><a class="page-link" href="#">1</a></li>
-        <li class="page-item"><a class="page-link" href="#">2</a></li>
-        <li class="page-item"><a class="page-link" href="#">3</a></li>
-        <li class="page-item"><a class="page-link" href="#">Next</a></li>
-    </ul>
-</nav>
+        </tbody>
+    </table>
+</div>
